@@ -1,25 +1,21 @@
-import sys
+def star(r, c, n):
+    if n == 1:
+        board[r][c] = '*'
+        return
 
-read = sys.stdin.readline
-write = sys.stdout.write
+    nn = n // 3
 
-N = int(read())
+    for i in range(3):
+        for j in range(3):
+            if i != 1 or j != 1:
+                nr = r + i * nn
+                nc = c + j * nn
+                star(nr, nc, n // 3)
 
-def star(n):
-  if n == 1:
-    return '*'
-  
-  prev_pattern = star(n // 3)
-  pattern = []
-  
-  for p in prev_pattern:
-    pattern.append(p * 3)
-  for p in prev_pattern:
-    pattern.append(p + ' ' * (n // 3) + p)
-  for p in prev_pattern:
-    pattern.append(p * 3)
-  
-  return pattern
+N = int(input())
 
-pattern = star(N)
-write('\n'.join(pattern))
+board = [[' '] * N for _ in range(N)]
+star(0, 0, N)
+
+for row in board:
+    print(''.join(row))
