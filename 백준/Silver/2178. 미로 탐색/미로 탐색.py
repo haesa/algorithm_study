@@ -1,36 +1,30 @@
-import sys
 from collections import deque
-input = sys.stdin.readline
 
-N, M = map(int, input().split())
-maze = [list(map(int, input().strip())) for _ in range(N)]
-visited = [[0] * M for _ in range(N)]
-
-# 상 우 하 좌
-dr = [-1, 0, 1, 0]
-dc = [0, 1, 0, -1]
-
-
-def valid_boundary(r, c):
-    return r >= 0 and r < N and c >= 0 and c < M
-
+# 상 하 좌 우
+dr = [-1, 1, 0, 0]
+dc = [0, 0, -1, 1]
 
 def bfs(r, c):
     q = deque([(r, c, 1)])
-    visited[r][c] = 1
+    visited = [[False] * (M + 1) for _ in range(N + 1)]
+    visited[r][c] = True
 
     while q:
-        r, c, d = q.popleft()
+        r, c, l = q.popleft()
 
-        if r == N - 1 and c == M - 1:
-            return d
+        if r == N and c == M:
+            return l
 
-        for i in range(4):
-            nr, nc = r + dr[i], c + dc[i]
+        for k in range(4):
+            nr = r + dr[k]
+            nc = c + dc[k]
 
-            if valid_boundary(nr, nc) and maze[nr][nc] and not visited[nr][nc]:
-                q.append((nr, nc, d + 1))
-                visited[nr][nc] = 1
+            if 1 <= nr <= N and 1 <= nc <= M and board[nr][nc] and not visited[nr][nc]:
+                q.append((nr, nc, l + 1))
+                visited[nr][nc] = True
 
+N, M = map(int, input().split())
+board = [[0] * (M + 1)] + [[0] + list(map(int, input())) for _ in range(N)]
 
-print(bfs(0, 0))
+ans = bfs(1, 1)
+print(ans)
