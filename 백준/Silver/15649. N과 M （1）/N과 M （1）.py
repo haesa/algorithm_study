@@ -4,9 +4,15 @@ def solution(nums):
         return
 
     for k in range(1, N + 1):
-        if k not in nums:
-            solution([*nums, k])
+        if k not in visited:
+            visited.add(k)
+            nums.append(k)
+
+            solution(nums)
+
+            nums.pop()
+            visited.remove(k)
 
 N, M = map(int, input().split())
-
+visited = set()
 solution([])
