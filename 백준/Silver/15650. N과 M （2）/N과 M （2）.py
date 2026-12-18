@@ -1,36 +1,20 @@
-def main():
-    result = []
-    nums = []
+def solution(start):
+    if len(nums) == M:
+        ans.append([*nums])
+        return
 
-    N, M = map(int, input().split())
-    visited = [False] * (N + 1)
+    for k in range(start, N + 1):
+        nums.append(k)
 
-    def solution():
-        if len(nums) == M:
-            result.append([*nums])
-            return
+        solution(k + 1)
 
-        for k in range(1, N + 1):
-            if not visited[k]:
-                nums.append(k)
-                visited[k] = True
+        nums.pop()
 
-                solution()
+N, M = map(int, input().split())
 
-                nums.pop()
-                visited[k] = False
+ans = []
+nums = []
+solution(1)
 
-    solution()
-
-    ans = []
-    arr = list(map(lambda x: tuple(sorted(x)), result))
-    s = set()
-    for t in arr:
-        if not t in s:
-            ans.append(t)
-            s.add(t)
-
-    for nums in ans:
-        print(*nums)
-
-main()
+for arr in ans:
+    print(*arr)
